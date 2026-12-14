@@ -1,0 +1,148 @@
+/* style.css: you do not need to edit this file (but you may). */
+
+/* https://dev.to/satyam_gupta_0d1ff2152dcc/css-max-width-explained-stop-breaking-your-layout-58ej */
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  max-width: 1200px;
+  margin: 24px auto 60px;
+  padding: 0 16px;
+  color: #1a1a1a;
+  background: #ffffff;
+  line-height: 1.45;
+}
+
+h1 { font-size: 26px; margin: 0 0 4px; }
+.lede { color: #444; margin: 0 0 12px; max-width: 1200; }
+.source { font-size: 12px; color: #666; border-top: 1px solid #ddd; padding-top: 8px; margin-top: 28px; }
+.source a { color: #666; }
+
+/* The controls above the chart */
+#controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 14px 0 6px; }
+button {
+  font: inherit;
+  font-size: 14px;
+  min-width: 72px;
+  padding: 5px 12px;
+  border: 1px solid #8a8a8a;
+  border-radius: 4px;
+  background: #f5f5f5;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+button:hover { background: #e8e8e8; }
+#year-slider { width: 330px; accent-color: #52514e; }
+
+svg { display: block; max-width: 100%; height: auto; }
+
+/* Text inside the chart */
+svg text { font-size: 12px; fill: #52514e; }
+.axis text { font-size: 12px; }
+.axis path, .axis line { stroke: #c3c2b7; }
+.axis-label { font-size: 18px; font-weight: 600; }
+.legend text { font-size: 12px; }
+
+/* The year */
+.year-label { font-size: 120px; font-weight: 700; fill: #ebeae6; }
+
+/* The circles */
+.dots circle { stroke: #ffffff; stroke-width: 1px; cursor: pointer; }
+
+/* Part 3. The circle under the mouse gets a thin dark outline */
+.dots circle:hover { stroke: #0b0b0b; stroke-width: 1.5px; }
+/* a selected circle gets a thick one */
+.dots circle.selected { stroke: #0b0b0b; stroke-width: 2.5px; }
+/* and once anything is selected, every circle that is not selected fades. */
+.dots.has-selection circle:not(.selected) { opacity: 0.2; }
+
+/*https://css-tricks.com/equal-width-columns-in-css-grid-are-kinda-weird/ 
+  https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-template-rows 
+  https://www.w3schools.com/css/css_grid_item.asp
+  https://github.com/Irene-24/d3-radar-chart/blob/master/style.css
+  */
+ 
+#charts {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  /* grid-template-rows: minmax(0, 1fr) minmax(0, 2fr); */
+  gap: 18px 24px;
+}
+/* #scatter {
+  grid-row-start: 1;
+  grid-row-end: 3;
+} */
+.levels path
+{
+    fill: none;
+    stroke: #c3c2b7;
+    stroke-width: 2;
+}
+.grid-lines path
+{
+    stroke: #000000;
+    stroke-width: 2;
+}
+.tick-lines path
+{
+    stroke: #c3c2b7;
+    stroke-width: 2;
+}
+/* https://www.schemecolor.com/pokemon-yellow-blue.php */
+.shape_selected path
+{
+    stroke: #3466AF;
+    stroke-width: 2;
+    fill: rgba(52, 102, 175, 0.466);
+}
+.shape_matched path
+{
+  stroke: #FFCB05;
+  stroke-dasharray: 2 2;
+  stroke-width: 2;
+  fill: rgba(255, 203, 5, 0.466);
+}
+.indic
+{
+    fill: #000;
+}
+
+/* https://observablehq.com/@sdl60660/outlined-text-example */
+.selected_label { 
+  font-size: 22px;
+  fill: #3466AF;
+  stroke: #000;
+  stroke-width: 0.4;
+  paint-order: "stroke fill";
+}
+.matched_label {
+  font-size: 22px;
+  fill: #FFCB05;
+  stroke: #000;
+  stroke-width: 0.4;
+  paint-order: "stroke fill";
+}
+.radar_plus {
+  font-size: 12px;
+  stroke: #000;
+  fill: #000;
+}
+
+
+/* The tooltip (Part 3) */
+#tooltip {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  background: #ffffff;
+  border: 1px solid #c3c2b7;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  padding: 6px 9px;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: pre-line;
+}
+
+/* The box main.js shows when something goes wrong. */
+.error { background: #fdf2f0; border: 1px solid #e6bfb8; padding: 10px 14px; margin: 12px 0; }
+.error p { margin: 4px 0 0; }

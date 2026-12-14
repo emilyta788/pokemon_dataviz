@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Final Project: Ayush Suri & Emily Ta</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Has Pokemon Run Out of Ideas?</h1>
+  <p class="lede">
+    For this chart, we calculate the six-dimensional euclidean distance (sqrt of the sum of squared distances)
+    between all six of each Pokemon's base stats and those of all Pokemon of the same primary type that came in the generations preceding it.
+    This means that Pokemon in Gen 1, along with Pokemon with types that are new to the generation they were introduced, are not included
+    (specifically, this refers to Steel/Dark types, which were introduced in Gen 2, only appear starting Gen 3, and Fairy types, which were
+    introduced in Gen 6, only appear starting in Gen 7).
+    We find the corresponding Pokemon with the smallest distance the "closest match" and plot them on the scatter plot below.
+    We organize by type on the x-axis and distance on the y-axis, and users may scroll through the slider to look through different generations.
+    Since the vast majority of Pokemon had a match within 100 units, we implement a "cutoff" where all pairs with a distance above 100
+    simply hover above the cutoff line. If you hover over a plotted point, you can see which Pokemon it refers to, who it's match is, and how far
+    apart they are. If interested, you can click on the dot to visualize the difference in individual stats between these two Pokemon on the radar 
+    chart to the right.
+    Made by Ayush & Emily.</p>
+
+  <!-- main.js finds each control by its id. -->
+  <div id="controls">
+    <input id="year-slider" type="range" min="2" max="9" step="1" value="2" aria-label="Gen">
+    <span id = "status"></span>
+  </div>
+
+  <!-- main.js draws the chart in this div. -->
+  <div id="charts">
+    <div id="scatter"></div>
+    <!-- <div id="pics"></div> -->
+    <div id="radar"></div>
+  </div>
+
+  <p class="source">
+    We pull our data from <a href="https://www.kaggle.com/datasets/cristobalmitchell/pokedex?resource=download">this</a> kaggle
+    dataset by Cristobal Mitchell, who pulled the data from <a href = "https://serebii.net/">serebii.net</a>.
+    The dataset contains information on Pokemon from generations 1 through 9, for 1,025 rows total. This information
+    includes (but is not limited to) pokedex number, pokemon name, base statistics, types, and more, and it also includes
+    pngs with images of all pokemon included.
+  </p>
+
+  <!-- The tooltip (Part 3). It stays hidden until main.js shows it next to the mouse. -->
+  <div id="tooltip"></div>
+
+  <!-- D3 must load BEFORE main.js, or main.js will not know what d3 is.
+       This copy is in vendor/ so the page works without wifi. -->
+  <script src="vendor/d3.v7.min.js"></script>
+  <!-- The same file from the web, if you prefer:
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  -->
+
+  <script src="main.js"></script>
+</body>
+</html>
